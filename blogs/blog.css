@@ -1,225 +1,375 @@
 /* =========================
-   Blog Base Reset
+   Tonal Gray System (Matches main style.css)
    ========================= */
-*,
-*::before,
-*::after {
+:root,
+[data-theme="dark"] {
+  --bg: #161718;
+  --surface: #1e2022;
+  --surface-hover: #25282b;
+  --border: #2c2f33;
+  --border-strong: #3b3f45;
+
+  --text: #e3e5e8;
+  --text-secondary: #a2a7ae;
+  --text-muted: #70767e;
+
+  --link: #c5d4e2;
+  --link-underline: #4e5d6c;
+  --link-hover: #e3ecf5;
+
+  --topbar-bg: rgba(22, 23, 24, 0.9);
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+[data-theme="light"] {
+  --bg: #e7e7e2;
+  --surface: #deded8;
+  --surface-hover: #d5d5ce;
+  --border: #cccbc4;
+  --border-strong: #b6b5ad;
+
+  --text: #1c1d1f;
+  --text-secondary: #494c50;
+  --text-muted: #71757a;
+
+  --link: #294661;
+  --link-underline: #8ea1b2;
+  --link-hover: #142b40;
+
+  --topbar-bg: rgba(231, 231, 226, 0.9);
+}
+
+*, *::before, *::after {
   box-sizing: border-box;
+}
+
+html, body {
   margin: 0;
-  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-:root {
-  --seahawks-navy: #002244;
-  --seahawks-navy-hover: #0b3a5c;
-
-  /* Darker Seahawks-style accent green */
-  --seahawks-green: #4b7f52;
-
-  /* Shadow tuning */
-  --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.12);
-  --shadow-medium: 0 8px 20px rgba(0, 0, 0, 0.18);
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-color: var(--link-underline);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
 
-html,
-body {
-  height: 100%;
-  font-size: 24px;
-  line-height: 1.5;
-  font-family: 'Shadows Into Light', cursive;
-  background-color: #f1f1f1;
+a:hover {
+  color: var(--link-hover);
+  text-decoration-color: var(--link-hover);
+}
+
+.wrap,
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1.75rem;
 }
 
 /* =========================
-   Layout
+   Top Navigation (New + Fallback Classes)
+   ========================= */
+.topbar,
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--topbar-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-inner,
+.nav-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 58px;
+}
+
+.brand,
+.site-title {
+  font-weight: 600;
+  font-size: 0.96rem;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.brand:hover,
+.site-title:hover {
+  color: var(--text);
+}
+
+.nav,
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  font-size: 0.87rem;
+}
+
+.nav a,
+.site-nav a {
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.nav a:hover,
+.nav a.active,
+.site-nav a:hover,
+.site-nav a.active {
+  color: var(--text);
+}
+
+.theme-switch {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.theme-switch:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+/* Fallback for any post still using .bg-black / .bg-navy */
+.bg-black,
+.bg-navy {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--topbar-bg);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  padding: 0.9rem 1.75rem;
+  display: flex;
+  justify-content: center;
+  gap: 1.75rem;
+}
+
+.bg-black .col,
+.bg-navy .col {
+  flex: 0 0 auto;
+}
+
+.bg-black .button,
+.bg-navy .button {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.88rem;
+  text-transform: capitalize;
+}
+
+.bg-black .button:hover,
+.bg-navy .button:hover {
+  color: var(--text);
+}
+
+/* =========================
+   Blog Index & Post Container
    ========================= */
 .blog-container {
-  margin: auto;
-  padding: 16px;
-  max-width: 900px;
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 3.5rem 1.75rem 2.5rem;
 }
 
-@media (max-width: 600px) {
-  .blog-container {
-    padding: 8px;
-  }
+.blog-header {
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--border);
 }
 
-/* =========================
-   Navigation
-   ========================= */
-.row {
-  display: flex;
-  flex-wrap: wrap;
-}
-
-.col {
-  flex: 1 1 100%;
-  text-align: center;
-  padding: 8px;
-}
-
-@media (min-width: 600px) {
-  .col {
-    flex: 1;
-  }
-}
-
-.bg-navy {
-  background-color: var(--seahawks-navy);
-  color: white;
-  box-shadow: var(--shadow-medium);
-}
-
-.padding {
-  padding: 16px;
-}
-
-/* =========================
-   Buttons (Modern Sports Style)
-   ========================= */
-.button {
-  background: linear-gradient(
-    135deg,
-    var(--seahawks-navy),
-    var(--seahawks-navy-hover)
-  );
-  color: white;
-  border: none;
-  padding: 14px 28px;
-  cursor: pointer;
-  text-decoration: none;
+.blog-header h1,
+.page-title {
+  margin: 0 0 0.35rem;
+  font-size: 2rem;
   font-weight: 600;
-  letter-spacing: 0.5px;
-  border-radius: 999px;
-  box-shadow: 0 6px 0 #00162e, var(--shadow-soft);
-  transition: transform 0.15s ease, box-shadow 0.15s ease,
-    background-color 0.15s ease;
+  letter-spacing: -0.025em;
+  color: var(--text);
 }
 
-.button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 0 #00162e, var(--shadow-medium);
+.blog-sub,
+.page-subtitle {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
 }
 
-.button:active {
-  transform: translateY(2px);
-  box-shadow: 0 4px 0 #00162e;
+.page-subtitle {
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--border);
 }
 
-/* Accent button variant */
-.button--accent {
-  background: linear-gradient(
-    135deg,
-    var(--seahawks-green),
-    #3f6b46
-  );
-  box-shadow: 0 6px 0 #2e5236, var(--shadow-soft);
-}
-
-.button--accent:hover {
-  box-shadow: 0 8px 0 #2e5236, var(--shadow-medium);
-}
-
-/* =========================
-   Blog Cards (Index Page)
-   ========================= */
+/* Blog Index Cards */
 .blog-card {
-  background-color: white;
-  padding: 20px;
-  border-radius: 10px;
-  box-shadow: var(--shadow-soft);
-  margin-bottom: 24px;
-  border-left: 6px solid var(--seahawks-green);
+  padding: 1.75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.blog-card:last-child {
+  border-bottom: none;
 }
 
 .blog-card h3 {
-  margin-bottom: 12px;
+  margin: 0 0 0.45rem;
+  font-size: 1.22rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.blog-card h3 a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.blog-card h3 a:hover {
+  color: var(--link-hover);
 }
 
 .blog-card p {
-  opacity: 0.8;
+  margin: 0 0 0.85rem;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.read-link {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
 }
 
 /* =========================
-   Blog Post Styling
+   Individual Blog Post Content
    ========================= */
 .blog-post {
-  background-color: white;
-  padding: 32px;
-  border-radius: 12px;
-  box-shadow: var(--shadow-medium);
+  padding: 0;
 }
 
+.blog-post h1,
 .blog-post h2 {
-  text-align: center;
-  margin-bottom: 8px;
+  margin: 0 0 0.75rem;
+  font-size: 1.9rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--text);
 }
 
 .blog-post h3 {
-  margin-top: 32px;
-  margin-bottom: 12px;
-  color: var(--seahawks-navy);
-}
-
-.blog-post h3::after {
-  content: '';
-  display: block;
-  width: 48px;
-  height: 4px;
-  margin-top: 6px;
-  background-color: var(--seahawks-green);
-  border-radius: 2px;
+  margin: 2.25rem 0 0.75rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--text);
 }
 
 .blog-post p {
-  margin-bottom: 18px;
+  margin: 0 0 1.2rem;
+  color: var(--text-secondary);
+}
+
+.blog-post strong {
+  color: var(--text);
+}
+
+.blog-post ul,
+.blog-post ol {
+  margin: 0 0 1.25rem 1.35rem;
+  color: var(--text-secondary);
+}
+
+.blog-post li {
+  margin-bottom: 0.4rem;
+}
+
+.blog-post blockquote {
+  margin: 1.5rem 0;
+  padding: 0.75rem 1.1rem;
+  border-left: 2px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-secondary);
+}
+
+.blog-post img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.75rem auto;
+  border-radius: 4px;
+  border: 1px solid var(--border);
 }
 
 /* =========================
    Footer
    ========================= */
+.footer,
+.site-footer,
 footer {
+  margin-top: 3rem;
+  border-top: 1px solid var(--border);
+  padding: 1.75rem 0 2.5rem;
+  font-size: 0.86rem;
+  color: var(--text-muted);
   text-align: center;
-  padding: 16px;
-  opacity: 0.75;
-  color: #444;
 }
 
-/* =========================
-   Nav Spacing Fix
-   ========================= */
-.nav-inner {
-  max-width: 900px;
-  margin: 0 auto;
+.footer-inner {
   display: flex;
-  justify-content: center;
-  gap: 16px;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.mono-meta {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
 }
 
 /* =========================
-   Page Title Spacing
+   Responsive
    ========================= */
-.page-title {
-  text-align: center;
-  margin: 32px 0 40px;
-}
+@media (max-width: 720px) {
+  .topbar-inner,
+  .nav-inner {
+    flex-direction: column;
+    height: auto;
+    padding: 0.8rem 1.25rem;
+    gap: 0.55rem;
+  }
 
-/* =========================
-   Blog Card Spacing Fix
-   ========================= */
-.blog-card p {
-  margin-bottom: 20px;
-}
+  .nav,
+  .site-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.8rem 1.1rem;
+  }
 
-.blog-card .button {
-  display: inline-block;
-  margin-top: 8px;
-}
+  .blog-container {
+    padding: 2.25rem 1.25rem;
+  }
 
-/* =========================
-   Footer Spacing
-   ========================= */
-footer {
-  margin-top: 48px;
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }

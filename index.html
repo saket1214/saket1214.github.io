@@ -1,330 +1,489 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" data-theme="dark">
 <head>
-  <title>Saket Gollapudi</title>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link href="https://fonts.googleapis.com/css2?family=Shadows+Into+Light&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saket Gollapudi</title>
+  <meta name="description" content="Saket Gollapudi — M.S. Student in Computer Science & Engineering at the University of Washington.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <style>
-    body, html {
-      height: 100%;
-      font-family: 'Shadows Into Light', cursive;
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    .bgimg {
-      background-position: center;
-      background-size: cover;
-      background-repeat: no-repeat;
-      background-image: url("photos/back1.jpg");
-      min-height: 75vh;  /* 75% of viewport height */
-      position: relative;
-      color: white;
-    }
 
-    .menu {
-      display: none;
-    }
-
-    .row {
-      display: flex;
-    }
-
-    .col {
-      flex: 1;
-    }
-
-    .bg-black {
-      background-color: black;
-      color: white;
-    }
-
-    .bg-light-grey {
-      background-color: #f1f1f1;
-    }
-
-    .padding {
-      padding: 16px;
-    }
-
-    .padding-large {
-      padding: 32px;
-    }
-
-    .button {
-      background-color: black;
-      color: white;
-      border: none;
-      padding: 12px 24px;
-      cursor: pointer;
-    }
-
-    .button:hover {
-      background-color: #444;
-    }
-
-    .tag {
-      background-color: black;
-      color: white;
-      padding: 4px 8px;
-      font-weight: bold;
-      font-size: 12px;
-      letter-spacing: 2px;
-    }
-
-    .center {
-      text-align: center;
-    }
-  </style>
+  <script>
+    (function () {
+      const saved = localStorage.getItem("theme");
+      if (saved) document.documentElement.setAttribute("data-theme", saved);
+    })();
+  </script>
 </head>
 <body>
 
-<!-- Top Navigation -->
-<nav class="bg-black padding row">
-  <!-- <div class="col center"><a href="#" class="button">HOME</a></div> -->
-  <div class="col center"><a href="#about" class="button">about</a></div>
-  <div class="col center"><a href="#education" class="button">education</a></div>
-  <div class="col center">
-    <a href="blogs/" class="button">blog</a>
-  </div>
-  <div class="col center"><a href="files/resume.pdf" class="button" target="_blank" rel="noopener noreferrer">resume</a></div>
-  <div class="col center"><a href="#photos" class="button">photos</a></div>
-  <div class="col center"><a href="#where" class="button">contact</a></div>
-</nav>
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="index.html" class="brand">Saket Gollapudi</a>
 
-
-
-<!-- Header -->
-<header class="bgimg">
-  <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center;">
-    <span style="font-size:90px">saket<br>gollapudi</span>
-  </div>
-</header>
-
-<!-- Page Content -->
-<div class="bg-light-grey padding-large">
-
-<body>
-<!-- Profile Picture at Top -->
-<div style="text-align: center; margin: 30px 0;">
-    <img src="photos/pfp.jpg" alt="Profile Picture"
-         style="width: 180px; height: auto; border-radius: 10px;">
-</div>
-
-<!-- Rest of your website content here -->
-</body>
-
-<!-- About Section -->
-<div id="about" class="center" style="max-width:700px; margin:auto">
-  <!-- <h5 class="padding"><span class="tag">who am i?</span></h5> -->
-    <h2 style="text-align: center; margin-bottom: 30px;">who am i?</h2>
-  <p>My name is Saket Gollapudi. I am a master's student majoring in computer science and engineering at the  <a href="https://www.cs.washington.edu/" target="_blank" rel="noopener noreferrer">University of Washington-Seattle</a>. Currently I am a research assistant working under <a href="https://homes.cs.washington.edu/~sewoong/" target="_blank" rel="noopener noreferrer">Prof. Sewoong Oh</a>
-      and a teaching assistant for the Paul G. Allen Center for Computer Science & Engineering. My intrests center around the development and applications of Machine Learning and AI in robotics and aerospace. </p>
-  <p>My full-time job is rooting for the Seahawks, watching/playing sports (football, basketball, cricket), singing, and sleeping.</p>
-  <div style="solid #ccc; padding-left:16px; margin-top:16px;">
-  </div>
-  <!-- <img src="" style="width:100%; margin-top:16px;"> -->
-</div>
-
-  <div id="education" class="center" style="max-width:700px; margin:auto">
-  <!-- <h5 class="padding-large"><span class="tag">coursework</span></h5> -->
-  <h2 style="text-align: center; margin-bottom: 30px;">coursework</h2>
-  <ul style="columns: 3; -webkit-columns: 3; -moz-columns: 3; list-style-position: inside;">
-    <li><a href="https://courses.cs.washington.edu/courses/cse461/25sp/" target="_blank" rel="noopener noreferrer">Computer Networks</a></li>
-    <li><a href="https://courses.cs.washington.edu/courses/cse571/25sp/" target="_blank" rel="noopener noreferrer">AI-Robotics</a></li>
-    <li><a href="https://courses.cs.washington.edu/courses/cse455/25wi/" target="_blank" rel="noopener noreferrer">Computer Vision</a></li>
-    <li><a href="https://courses.cs.washington.edu/courses/cse451/25wi/" target="_blank" rel="noopener noreferrer">Operating Systems</a></li>
-    <li><a href="https://courses.cs.washington.edu/courses/cse452/24sp/" target="_blank" rel="noopener noreferrer">Distributed Systems</a></li>
-    <li><a href="https://courses.cs.washington.edu/courses/cse447/24au/" target="_blank" rel="noopener noreferrer">NLP</a></li>
-    <li><a href="https://courses.cs.washington.edu/courses/cse421/24sp/" target="_blank" rel="noopener noreferrer">Algorithms</a></li>
-    <li><a href="https://courses.cs.washington.edu/courses/cse573/24au/" target="_blank" rel="noopener noreferrer">Artificial Intelligence</a></li>
-    <li><a href="https://courses.cs.washington.edu/courses/cse446/22au/" target="_blank" rel="noopener noreferrer">Machine Learning</a></li>
-  </ul>
-</div>
-
-<!-- Full-width section -->
-<div class="center" style="max-width:1100px; margin:auto">
-  <!-- <h5 class="padding-large"><span class="tag">courses taught</span></h5> -->
-     <h2 style="text-align: center; margin-bottom: 30px;">courses taught</h2>
-
-  <ul style="display: flex; gap: 20px; list-style: none; padding-left: 0; flex-wrap: wrap; justify-content: space-evenly;">
-    <li><a href="https://courses.cs.washington.edu/courses/cse333/" target="_blank" rel="noopener noreferrer">Systems Programming</a></li>
-    <li><a href="https://courses.cs.washington.edu/courses/cse403" target="_blank" rel="noopener noreferrer">Software Engineering</a></li>
-    <li><a href="https://courses.cs.washington.edu/courses/cse311" target="_blank" rel="noopener noreferrer">Foundations of Computing I</a></li>
-    <li><a href="https://courses.cs.washington.edu/courses/cse312" target="_blank" rel="noopener noreferrer">Foundations of Computing II</a></li>
-    <li><a href="https://courses.cs.washington.edu/courses/cse446" target="_blank" rel="noopener noreferrer">Machine Learning</a></li>
-  </ul>
-</div>
-
-
-<!-- Projects Section -->
-<div class="center" style="max-width:1100px; margin:auto">
-  <!-- <h5 class="padding-large"><span class="tag">projects</span></h5> -->
-
-  <h2 style="text-align: center; margin-bottom: 30px;">Projects</h2>
-
-  <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;">
-
-    <!-- Project Card 1 -->
-    <div style="flex: 1 1 300px; max-width: 300px; background: #f4f4f4; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-align: center;">
-      <h3>Robo-Assist</h3>
-      <p>A Created an autonomous robot with ROS2, React, and Python to assist high-risk pregnancy individuals by picking up items and tidying spaces, using camera and LiDAR for navigation.</p>
-      <ul><a href="https://sites.google.com/uw.edu/cse481-group3/home?authuser=0" target="_blank" rel="noopener noreferrer">Website -></a></ul>
-      <ul><a href="https://github.com/JoeS51/481c-Stretch-Interface" target="_blank" rel="noopener noreferrer">Repo -></a></ul>
+      <nav class="nav" aria-label="Primary">
+        <a href="#research">Research</a>
+        <a href="#projects">Projects</a>
+        <a href="#teaching">Teaching</a>
+        <a href="#photos">Photos</a>
+        <a href="blogs/index.html">Blog</a>
+        <a href="files/Saket_Gollapudi_CV.pdf" target="_blank" rel="noopener noreferrer">CV ↗</a>
+        <button type="button" id="theme-toggle" class="theme-switch" aria-label="Switch color theme">Light</button>
+      </nav>
     </div>
+  </header>
 
-    <!-- Project Card 2 -->
-    <div style="flex: 1 1 300px; max-width: 300px; background: #f4f4f4; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-align: center;">
-      <h3>Understanding Clipping in Zeroth-Order Optimization</h3>
-      <p>Research investigating per-sample clipping effects in zeroth-order optimization for efficient LLM fine-tuning. Accepted to ICML HiLD Workshop 2026</p>
-      <ul><a href="files/ICML_HiLD_ZO_2026.pdf" target="_blank" rel="noopener noreferrer">Paper -></a></ul>
+  <main class="wrap">
+
+    <!-- Bio / Intro -->
+    <section id="about" class="intro">
+      <div class="intro-copy">
+        <h1>Saket Gollapudi</h1>
+        <p class="affiliation">
+          M.S. Student, Computer Science &amp; Engineering ·
+          <a href="https://www.cs.washington.edu/" target="_blank" rel="noopener noreferrer">University of Washington</a>
+        </p>
+
+        <p>
+          I am a Master's student and research assistant in the Paul G. Allen School of Computer
+          Science &amp; Engineering, advised by
+          <a href="https://homes.cs.washington.edu/~sewoong/" target="_blank" rel="noopener noreferrer">Prof. Sewoong Oh</a>.
+          I also serve as a teaching assistant for undergraduate and upper-division CS courses.
+        </p>
+
+        <p>
+          My work focuses on machine learning optimization, foundation models, and applications of
+          AI in robotics and aerospace systems. Outside the lab, my full-time job is rooting for the
+          Seahawks, watching and playing sports (football, basketball, cricket), and singing.
+        </p>
+
+                <div class="link-bar">
+          <a href="files/Saket_Gollapudi_CV.pdf" class="cv-link" target="_blank" rel="noopener noreferrer">CV ↗</a>
+
+          <span class="bar-divider" aria-hidden="true"></span>
+
+          <a href="mailto:saketgollapudi@hotmail.com" class="icon-link" aria-label="Email" title="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+          </a>
+
+          <a href="https://github.com/saket1214" class="icon-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+              <path d="M9 18c-4.51 2-5-2-7-2"/>
+            </svg>
+          </a>
+
+          <a href="https://www.linkedin.com/in/saket312/" class="icon-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+              <rect width="4" height="12" x="2" y="9"/>
+              <circle cx="4" cy="4" r="2"/>
+            </svg>
+          </a>
+
+          <a href="https://www.instagram.com/saket.312/" class="icon-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+            </svg>
+          </a>
+        </div>
+
+      </div>
+
+      <figure class="portrait">
+        <img src="photos/pfp_2.jpeg" alt="Saket Gollapudi">
+        <figcaption>Seattle, WA</figcaption>
+      </figure>
+    </section>
+
+        <!-- Research -->
+    <section id="research" class="band">
+      <div class="band-label">
+        <h2>Research</h2>
+      </div>
+
+      <div class="band-content">
+
+        <article class="item">
+          <div class="item-head">
+            <h3>Understanding Clipping in Zeroth-Order Optimization</h3>
+            <span class="mono-meta">Nov 2026</span>
+          </div>
+          <p class="authors">
+            <strong>Saket Gollapudi</strong>, Elisa Bertino, Sewoong Oh
+          </p>
+          <p class="venue">Accepted to ICLR 2027 · ICML 2026 HiLD Workshop</p>
+          <p class="desc">
+            Investigates per-sample gradient clipping in zeroth-order LLM fine-tuning,
+            characterizing learning-rate/clipping scaling invariants and using clipping
+            as an implicit data filter.
+          </p>
+          <div class="inline-actions">
+            <a href="https://arxiv.org/abs/2611.33062" target="_blank" rel="noopener noreferrer">arXiv ↗</a>
+            <a href="https://arxiv.org/pdf/2611.33062" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+            <button type="button" class="text-btn bib-toggle" data-target="bib-zo2027">BibTeX</button>
+          </div>
+
+          <div class="bib-drawer" id="bib-zo2027" hidden>
+            <button type="button" class="copy-btn" data-copy="bib-zo2027-code">Copy</button>
+<pre><code id="bib-zo2027-code">@inproceedings{gollapudi2027clipping,
+  title={Understanding Clipping in Zeroth-Order Optimization},
+  author={Gollapudi, Saket and Bertino, Elisa and Oh, Sewoong},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2027},
+  eprint={2611.33062},
+  archivePrefix={arXiv}
+}</code></pre>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="item-head">
+            <h3>Demystifying Reinforcement Learning Post-Training of Language Models</h3>
+            <span class="mono-meta">Jul 2026</span>
+          </div>
+          <p class="authors">
+            Donovan Clay*, <strong>Saket Gollapudi*</strong>, Sankar Harilal*, Min Jang*,
+            Jacob Morrison, Sewoong Oh, Natasha Jaques
+          </p>
+          <p class="venue">arXiv Preprint · arXiv:2608.24949</p>
+          <p class="desc">
+            Analyzes how model priors, reward signals, prompt diversity, and scale govern
+            reasoning and coding performance in RL post-training, offering empirical
+            insights into exploration dynamics and spurious rewards.
+          </p>
+          <div class="inline-actions">
+            <a href="https://arxiv.org/abs/2608.24949" target="_blank" rel="noopener noreferrer">arXiv ↗</a>
+            <a href="https://arxiv.org/pdf/2608.24949" target="_blank" rel="noopener noreferrer">PDF ↗</a>
+            <button type="button" class="text-btn bib-toggle" data-target="bib-rlpt2026">BibTeX</button>
+          </div>
+
+          <div class="bib-drawer" id="bib-rlpt2026" hidden>
+            <button type="button" class="copy-btn" data-copy="bib-rlpt2026-code">Copy</button>
+<pre><code id="bib-rlpt2026-code">@article{clay2026demystifying,
+  title={Demystifying Reinforcement Learning Post-Training of Language Models},
+  author={Clay, Donovan and Gollapudi, Saket and Harilal, Sankar and Jang, Min and Morrison, Jacob and Oh, Sewoong and Jaques, Natasha},
+  journal={arXiv preprint arXiv:2608.24949},
+  year={2026}
+}</code></pre>
+          </div>
+        </article>
+
+        <p class="equal-note">* Denotes equal contribution.</p>
+
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="band">
+      <div class="band-label">
+        <h2>Projects</h2>
+      </div>
+
+      <div class="band-content">
+        <article class="item">
+          <div class="item-head">
+            <h3>Robo-Assist</h3>
+            <span class="mono-meta">ROS2 · Python · React · LiDAR</span>
+          </div>
+          <p class="desc">
+            Autonomous assistive robot designed to help individuals with high-risk pregnancies tidy
+            spaces and retrieve items, combining camera perception with LiDAR-based navigation.
+          </p>
+          <div class="inline-actions">
+            <a href="https://sites.google.com/uw.edu/cse481-group3/home?authuser=0" target="_blank" rel="noopener noreferrer">Website ↗</a>
+            <a href="https://github.com/JoeS51/481c-Stretch-Interface" target="_blank" rel="noopener noreferrer">Repository ↗</a>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="item-head">
+            <h3>MyCalendar</h3>
+            <span class="mono-meta">JavaScript · Chrome Extension</span>
+          </div>
+          <p class="desc">
+            Backend for a Chrome extension that extracts UW course schedules from web pages and
+            generates importable Apple and Google Calendar schedules.
+          </p>
+          <div class="inline-actions">
+            <a href="https://github.com/randofan/MyCalendar" target="_blank" rel="noopener noreferrer">Repository ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Teaching -->
+    <section id="teaching" class="band">
+      <div class="band-label">
+        <h2>Teaching</h2>
+      </div>
+
+      <div class="band-content">
+        <p class="section-note">Teaching Assistant, Paul G. Allen School of Computer Science &amp; Engineering</p>
+        <ul class="data-list">
+          <li>
+            <span class="code">CSE 446</span>
+            <a href="https://courses.cs.washington.edu/courses/cse446" target="_blank" rel="noopener noreferrer">Machine Learning</a>
+          </li>
+          <li>
+            <span class="code">CSE 333</span>
+            <a href="https://courses.cs.washington.edu/courses/cse333/" target="_blank" rel="noopener noreferrer">Systems Programming</a>
+          </li>
+          <li>
+            <span class="code">CSE 403</span>
+            <a href="https://courses.cs.washington.edu/courses/cse403" target="_blank" rel="noopener noreferrer">Software Engineering</a>
+          </li>
+          <li>
+            <span class="code">CSE 311</span>
+            <a href="https://courses.cs.washington.edu/courses/cse311" target="_blank" rel="noopener noreferrer">Foundations of Computing I</a>
+          </li>
+          <li>
+            <span class="code">CSE 312</span>
+            <a href="https://courses.cs.washington.edu/courses/cse312" target="_blank" rel="noopener noreferrer">Foundations of Computing II</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Coursework -->
+    <section id="coursework" class="band">
+      <div class="band-label">
+        <h2>Coursework</h2>
+      </div>
+
+      <div class="band-content">
+        <ul class="course-matrix">
+          <li><span class="code">CSE 571</span><a href="https://courses.cs.washington.edu/courses/cse571/25sp/" target="_blank" rel="noopener noreferrer">AI-Robotics</a></li>
+          <li><span class="code">CSE 573</span><a href="https://courses.cs.washington.edu/courses/cse573/24au/" target="_blank" rel="noopener noreferrer">Artificial Intelligence</a></li>
+          <li><span class="code">CSE 446</span><a href="https://courses.cs.washington.edu/courses/cse446/22au/" target="_blank" rel="noopener noreferrer">Machine Learning</a></li>
+          <li><span class="code">CSE 455</span><a href="https://courses.cs.washington.edu/courses/cse455/25wi/" target="_blank" rel="noopener noreferrer">Computer Vision</a></li>
+          <li><span class="code">CSE 447</span><a href="https://courses.cs.washington.edu/courses/cse447/24au/" target="_blank" rel="noopener noreferrer">NLP</a></li>
+          <li><span class="code">CSE 452</span><a href="https://courses.cs.washington.edu/courses/cse452/24sp/" target="_blank" rel="noopener noreferrer">Distributed Systems</a></li>
+          <li><span class="code">CSE 451</span><a href="https://courses.cs.washington.edu/courses/cse451/25wi/" target="_blank" rel="noopener noreferrer">Operating Systems</a></li>
+          <li><span class="code">CSE 461</span><a href="https://courses.cs.washington.edu/courses/cse461/25sp/" target="_blank" rel="noopener noreferrer">Computer Networks</a></li>
+          <li><span class="code">CSE 421</span><a href="https://courses.cs.washington.edu/courses/cse421/24sp/" target="_blank" rel="noopener noreferrer">Algorithms</a></li>
+        </ul>
+      </div>
+    </section>
+
+        <!-- Photos -->
+    <section id="photos" class="band">
+      <div class="band-label">
+        <h2>Photos</h2>
+      </div>
+
+      <div class="band-content">
+        <div class="deck-wrap" id="photo-deck">
+          <div class="deck-stage" id="deck-stage" aria-label="Photo carousel"></div>
+
+          <div class="deck-controls">
+            <button type="button" class="deck-btn" id="deck-prev" aria-label="Previous photo">←</button>
+            <span class="deck-counter" id="deck-counter">01 / 41</span>
+            <button type="button" class="deck-btn" id="deck-next" aria-label="Next photo">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Saket Gollapudi</span>
+      <span class="mono-meta">Seattle, WA · Go Seahawks</span>
     </div>
-    <!-- Project Card 3 -->
-    <div style="flex: 1 1 300px; max-width: 300px; background: #f4f4f4; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-align: center;">
-      <h3>MyCalender</h3>
-      <p>Developed backend for a Chrome extension that extracts webpage data to create Apple/Google Calendar schedules for UW students. Collaborated in a group/scrum setting, utilizing JavaScript for development.</p>
-      <ul><a href="https://github.com/randofan/MyCalendar" target="_blank" rel="noopener noreferrer">Extension -></a></ul>
-    </div>
+  </footer>
 
+  <!-- Minimal Lightbox -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">Close [Esc]</button>
+    <img src="" alt="Expanded photo" id="lightbox-img">
   </div>
 
+    <script>
+        // Circular 3D Photo Deck + Lightbox
+    const photoFiles = [
+      "photos/img2.jpg",
+      "photos/img3.jpg",
+      "photos/img4.jpg",
+      "photos/img5.jpg",
+      "photos/img6.jpg",
+      "photos/img7.jpg",
+      "photos/img8.jpeg",
+      "photos/img9.jpeg",
+      "photos/img10.jpeg",
+      "photos/IMG_0518.jpeg",
+      "photos/IMG_1029.jpeg",
+      "photos/IMG_1371.jpeg",
+      "photos/IMG_1397.jpeg",
+      "photos/IMG_2079.jpeg",
+      "photos/IMG_2418.jpg",
+      "photos/IMG_2674.jpeg",
+      "photos/IMG_2752.jpeg",
+      "photos/IMG_3465.jpeg",
+      "photos/IMG_3650.jpg",
+      "photos/IMG_4112.jpeg",
+      "photos/IMG_4647.jpeg",
+      "photos/IMG_4718.jpeg",
+      "photos/IMG_4802.jpeg",
+      "photos/IMG_4818.jpeg",
+      "photos/IMG_4843.jpeg",
+      "photos/IMG_5034.jpeg",
+      "photos/IMG_5352.jpeg",
+      "photos/IMG_5752.jpeg",
+      "photos/IMG_5775.jpeg",
+      "photos/IMG_5849.jpg",
+      "photos/IMG_7892.jpeg",
+      "photos/IMG_8111.jpg",
+      "photos/IMG_8334.jpeg",
+      "photos/IMG_8360.jpeg",
+      "photos/IMG_8430.jpeg",
+      "photos/IMG_9403.jpeg",
+      "photos/IMG_9534.jpeg",
+      "photos/IMG_9585.jpeg",
+      "photos/IMG_9991.jpeg"
+    ];
 
-</div>
+    const deckWrap = document.getElementById("photo-deck");
+    const deckStage = document.getElementById("deck-stage");
+    const prevBtn = document.getElementById("deck-prev");
+    const nextBtn = document.getElementById("deck-next");
+    const counter = document.getElementById("deck-counter");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const closeBtn = document.getElementById("lightbox-close");
 
+    // Build cards from array (images stay unloaded until near the front)
+    const cards = photoFiles.map((src, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "deck-card";
+      btn.dataset.src = src;
 
-<!-- Photo Grid -->
-<div id="photos" class="center" style="max-width:700px; margin:auto">
-  <!-- <h5 class="padding-large"><span class="tag">photos</span></h5> -->
-  <h2 style="text-align: center; margin-bottom: 30px;">photos</h2>
-  <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; max-width: 900px; margin: auto;">
+      const img = document.createElement("img");
+      img.alt = `Photo ${i + 1}`;
+      img.decoding = "async";
+      btn.appendChild(img);
 
-  <div style="position: relative; width: 100%; padding-top: 177.78%; border-radius: 10px; overflow: hidden;">
-    <img src="photos/img2.jpg" alt="Photo 2"
-         style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-                object-fit: cover; transition: transform 0.3s ease; border-radius: 10px;">
-  </div>
+      deckStage.appendChild(btn);
+      return btn;
+    });
 
-  <div style="position: relative; width: 100%; padding-top: 177.78%; border-radius: 10px; overflow: hidden;">
-    <img src="photos/img3.jpg" alt="Photo 3"
-         style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-                object-fit: cover; transition: transform 0.3s ease; border-radius: 10px;">
-  </div>
+    let active = 0;
+    let timer = null;
+    const total = cards.length;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  <div style="position: relative; width: 100%; padding-top: 177.78%; border-radius: 10px; overflow: hidden;">
-    <img src="photos/img4.jpg" alt="Photo 4"
-         style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-                object-fit: cover; transition: transform 0.3s ease; border-radius: 10px;">
-  </div>
+    function renderDeck() {
+      cards.forEach((card, i) => {
+        let diff = i - active;
+        if (diff > total / 2) diff -= total;
+        if (diff < -total / 2) diff += total;
 
-  <div style="position: relative; width: 100%; padding-top: 177.78%; border-radius: 10px; overflow: hidden;">
-    <img src="photos/img5.jpg" alt="Photo 5"
-         style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-                object-fit: cover; transition: transform 0.3s ease; border-radius: 10px;">
-  </div>
+        // Preload only cards within 3 positions of the active photo
+        if (Math.abs(diff) <= 3) {
+          const img = card.firstElementChild;
+          if (!img.getAttribute("src")) img.src = card.dataset.src;
+        }
 
-  <div style="position: relative; width: 100%; padding-top: 177.78%; border-radius: 10px; overflow: hidden;">
-    <img src="photos/img6.jpg" alt="Photo 6"
-         style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-                object-fit: cover; transition: transform 0.3s ease; border-radius: 10px;">
-  </div>
+        if (diff === 0) card.dataset.pos = "0";
+        else if (diff === -1) card.dataset.pos = "-1";
+        else if (diff === 1) card.dataset.pos = "1";
+        else if (diff === -2) card.dataset.pos = "-2";
+        else if (diff === 2) card.dataset.pos = "2";
+        else if (diff < -2) card.dataset.pos = "hidden-left";
+        else card.dataset.pos = "hidden-right";
+      });
 
-  <div style="position: relative; width: 100%; padding-top: 177.78%; border-radius: 10px; overflow: hidden;">
-    <img src="photos/img7.jpg" alt="Photo 7"
-         style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-                object-fit: cover; transition: transform 0.3s ease; border-radius: 10px;">
-  </div>
+      if (counter) {
+        const num = String(active + 1).padStart(2, "0");
+        const max = String(total).padStart(2, "0");
+        counter.textContent = `${num} / ${max}`;
+      }
+    }
 
-  <div style="position: relative; width: 100%; padding-top: 177.78%; border-radius: 10px; overflow: hidden;">
-    <img src="photos/img8.jpeg" alt="Photo 8"
-         style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-                object-fit: cover; transition: transform 0.3s ease; border-radius: 10px;">
-  </div>
+    function step(delta) {
+      active = (active + delta + total) % total;
+      renderDeck();
+    }
 
-  <div style="position: relative; width: 100%; padding-top: 177.78%; border-radius: 10px; overflow: hidden;">
-    <img src="photos/img9.jpeg" alt="Photo 9"
-         style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-                object-fit: cover; transition: transform 0.3s ease; border-radius: 10px;">
-  </div>
+    function startAuto() {
+      if (reducedMotion || timer) return;
+      timer = setInterval(() => step(1), 3500);
+    }
 
-  <div style="position: relative; width: 100%; padding-top: 177.78%; border-radius: 10px; overflow: hidden;">
-    <img src="photos/img10.jpeg" alt="Photo 10"
-         style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-                object-fit: cover; transition: transform 0.3s ease; border-radius: 10px;">
-  </div>
+    function stopAuto() {
+      clearInterval(timer);
+      timer = null;
+    }
 
-</div>
+    cards.forEach((card, i) => {
+      card.addEventListener("click", () => {
+        if (i === active) {
+          lightboxImg.src = card.dataset.src;
+          lightbox.hidden = false;
+          document.body.style.overflow = "hidden";
+          stopAuto();
+        } else {
+          active = i;
+          renderDeck();
+        }
+      });
+    });
 
-<style>
-  div:hover > img {
-    transform: scale(1.05);
-  }
-</style>
+    if (prevBtn) prevBtn.addEventListener("click", () => step(-1));
+    if (nextBtn) nextBtn.addEventListener("click", () => step(1));
 
+    if (deckWrap) {
+      deckWrap.addEventListener("mouseenter", stopAuto);
+      deckWrap.addEventListener("mouseleave", () => {
+        if (lightbox.hidden) startAuto();
+      });
 
+      let startX = 0;
+      deckWrap.addEventListener("touchstart", (e) => {
+        startX = e.changedTouches[0].clientX;
+        stopAuto();
+      }, { passive: true });
+      deckWrap.addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+        if (lightbox.hidden) startAuto();
+      }, { passive: true });
+    }
 
-<!-- Where Section -->
-<div id="where" class="center" style="max-width:700px; margin:auto">
-  <!-- <h5 class="padding-large"><span class="tag">contact</span></h5> -->
-    <!-- <img src="" style="width:100%;"> -->
+    function closeLightbox() {
+      lightbox.hidden = true;
+      lightboxImg.src = "";
+      document.body.style.overflow = "";
+      startAuto();
+    }
 
-  <!-- Include Font Awesome in <head> of your HTML -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    closeBtn.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !lightbox.hidden) closeLightbox();
+    });
 
-  <!-- Contact Section -->
-  <div id="contact" style="text-align: center; padding: 40px 0;">
-    <h3 style="margin-bottom: 20px;">Contact</h3>
+    renderDeck();
+    startAuto();
 
-    <div style="display: flex; justify-content: center; gap: 30px; font-size: 30px;">
-      <!-- Instagram -->
-      <a href="https://www.instagram.com/saket.312/" target="_blank" rel="noopener noreferrer" style="color: #000;">
-        <i class="fab fa-instagram"></i>
-      </a>
+  </script>
 
-      <!-- LinkedIn -->
-      <a href="https://www.linkedin.com/in/saket312/" target="_blank" rel="noopener noreferrer" style="color: #000;">
-        <i class="fab fa-linkedin"></i>
-      </a>
-
-      <!-- Email -->
-      <a href="mailto:saketgollapudi@hotmail.com" style="color: #000;">
-        <i class="fas fa-envelope"></i>
-      </a>
-    </div>
-  </div>
-</div>
-
-<!-- Optional Hover Effects -->
-<style>
-  #contact a {
-    transition: transform 0.2s ease, color 0.2s ease;
-  }
-
-  #contact a:hover {
-    transform: scale(1.2);
-    color: #0072b1; /* Adjust color as needed */
-  }
-</style>
-
-
-</div>
-
-<!-- Footer -->
-<footer class="center bg-light-grey padding">
-  <p>Go Seahawks</p>
-</footer>
-
-<script>
-function openMenu(evt, menuName) {
-  const x = document.getElementsByClassName("resume");
-  for (let i = 0; i < x.length; i++) x[i].style.display = "none";
-  document.getElementById(menuName).style.display = "block";
-}
-document.addEventListener("DOMContentLoaded", () => {
-  document.getElementById("photos").style.display = "block";
-});
-</script>
 
 </body>
 </html>
